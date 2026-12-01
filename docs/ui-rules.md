@@ -18,13 +18,15 @@ kiwi-killswitch 0.2.3, gnome-monitor 0.3.2.
 
 - GTK 4 with libadwaita 1.5 or newer. Dialogs are `Adw.Dialog`,
   `Adw.AlertDialog` and `Adw.PreferencesDialog`, not separate windows.
-- **The app follows the desktop's light or dark mode. There is no setting for
-  it.** Accent colour: the desktop's.
+- **The app follows the desktop's light or dark mode.** A setting for it is the
+  exception: an app may offer one in its Preferences (*Follow the system*,
+  *Light*, *Dark*), and starts with *Follow the system*. Accent colour: the
+  desktop's.
 - Custom colours only for status (see rule 9) and for drawings.
 
-Today: all eight apps follow the desktop; none overrides the mode. syncman
-still opens two `Adw.Window`s where the others use `Adw.Dialog`, and
-kiwi-server has one `Adw.AboutWindow` left.
+Today: all eight apps follow the desktop; kiwi-server offers the setting, the
+others have none. syncman still opens two `Adw.Window`s where the others use
+`Adw.Dialog`, and kiwi-server has one `Adw.AboutWindow` left.
 
 ## 2. The header bar
 

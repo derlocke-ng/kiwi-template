@@ -3,6 +3,13 @@
 The app's version and the kit's version (`KIT_VERSION`) are released
 together under one tag.
 
+## Unreleased
+
+- **UI rule 1: a setting for light or dark is allowed as the exception.** An app
+  may offer one in its Preferences (*Follow the system*, *Light*, *Dark*) and
+  starts with *Follow the system*. kiwi-server's app has had it; the rule said
+  no app does (the owner, 1 December 2026: it stays).
+
 ## 0.1.4 — 2026-11-22
 
 - **Kit 0.1.4: the notice bar** (`kit.notice.Notice`), under the header: a line
