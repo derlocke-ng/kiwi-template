@@ -3,8 +3,11 @@
 The app's version and the kit's version (`KIT_VERSION`) are released
 together under one tag.
 
-## Unreleased
+## 0.1.5 — unreleased
 
+- **Kit 0.1.5: the hotspot glyph.** `kit/kiwi_icon.py` is kiwi-icons' current
+  copy, which adds the `hotspot` glyph and its hue. Kiwi Hotspot needs it for
+  its own icon; nothing else in the kit changed.
 - **UI rule 1: a setting for light or dark is allowed as the exception.** An app
   may offer one in its Preferences (*Follow the system*, *Light*, *Dark*) and
   starts with *Follow the system*. kiwi-server's app has had it; the rule said
