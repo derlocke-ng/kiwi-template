@@ -3,7 +3,7 @@
 The app's version and the kit's version (`KIT_VERSION`) are released
 together under one tag.
 
-## 0.1.5 — unreleased
+## 0.1.5 — 2026-12-09
 
 - **Kit 0.1.5: the hotspot glyph.** `kit/kiwi_icon.py` is kiwi-icons' current
   copy, which adds the `hotspot` glyph and its hue. Kiwi Hotspot needs it for
