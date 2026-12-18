@@ -35,7 +35,7 @@ def _stand_in(monkeypatch, with_dialog=True):
     monkeypatch.setitem(sys.modules, "gi", gi)
     monkeypatch.setitem(sys.modules, "gi.repository", repo)
     monkeypatch.delitem(sys.modules, "kiwi_template.kit.about", raising=False)
-    about = importlib.import_module("kiwi_template.kit.about")     # (anew, with these stand-ins)
+    about = importlib.import_module("kiwi_template.kit.about")  # (anew, with these stand-ins)
 
     _Dialog.made.clear()
     return about
