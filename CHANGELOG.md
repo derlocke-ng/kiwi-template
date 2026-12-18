@@ -3,6 +3,14 @@
 The app's version and the kit's version (`KIT_VERSION`) are released
 together under one tag.
 
+## 0.1.6 — 2026-12-18
+
+- **Kit 0.1.6: About names the developer and credits kiwi-icons.** `AppInfo.developer`
+  (optional) is the developer line. Every app's About credits kiwi-icons for its
+  icon, since the kit draws every icon with kiwi-icons' `kiwi_icon.py`. On
+  libadwaita before 1.5 the About opens as the older About window. kiwi-server's
+  app moves onto the kit's About with this (it had its own, with the credit).
+
 ## 0.1.5 — 2026-12-09
 
 - **Kit 0.1.5: the hotspot glyph.** `kit/kiwi_icon.py` is kiwi-icons' current
