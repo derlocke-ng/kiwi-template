@@ -3,6 +3,13 @@
 The app's version and the kit's version (`KIT_VERSION`) are released
 together under one tag.
 
+## 0.1.7 — 2026-12-18
+
+- The README names the latest release again (it said v0.1.3), and
+  `tools/check-version.sh` now compares a README's "Latest release" line, where
+  there is one, with `kiwi.manifest`. Apps made from the template get the same
+  check. The kit is unchanged (still 0.1.6).
+
 ## 0.1.6 — 2026-12-18
 
 - **Kit 0.1.6: About names the developer and credits kiwi-icons.** `AppInfo.developer`
