@@ -3,7 +3,7 @@
 The app's version and the kit's version (`KIT_VERSION`) are released
 together under one tag.
 
-## 0.1.8 — unreleased
+## 0.1.8 — 2026-12-22
 
 - **`install.sh` replaces the program folder in one step.** It deleted the old
   one before it copied the new one; a full disk in between left no program.
