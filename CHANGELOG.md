@@ -3,6 +3,16 @@
 The app's version and the kit's version (`KIT_VERSION`) are released
 together under one tag.
 
+## 0.1.8 — unreleased
+
+- **`install.sh` replaces the program folder in one step.** It deleted the old
+  one before it copied the new one; a full disk in between left no program.
+  Apps made from the template should take this over.
+- `tests/install.sh` installs, updates, fails and uninstalls in a throwaway
+  home.
+- Releases are checked against the key list of the main branch. The kit is
+  unchanged (still 0.1.6).
+
 ## 0.1.7 — 2026-12-18
 
 - The README names the latest release again (it said v0.1.3), and

@@ -49,23 +49,42 @@ sys.exit(0 if custom else 1)
 PY
 }
 
+# Copy next to the target, then rename: a full disk or a kill in between
+# leaves the old file, never half of the new one.
+put() { # mode source target
+    mkdir -p "$(dirname "$3")"
+    install -m "$1" "$2" "$3.new" && mv -fT "$3.new" "$3"
+}
+
 launcher() { # name  python-module
-    cat > "$KIWI_PREFIX/bin/$1" <<EOW
+    cat > "$KIWI_PREFIX/bin/$1.new" <<EOW
 #!/usr/bin/env bash
 export PYTHONPATH="$LIBDIR\${PYTHONPATH:+:\$PYTHONPATH}"
 exec python3 -m $2 "\$@"
 EOW
-    chmod +x "$KIWI_PREFIX/bin/$1"
+    chmod +x "$KIWI_PREFIX/bin/$1.new" && mv -fT "$KIWI_PREFIX/bin/$1.new" "$KIWI_PREFIX/bin/$1"
 }
 
 do_install() {
-    mkdir -p "$LIBDIR" "$KIWI_PREFIX/bin"
-    rm -rf "${LIBDIR:?}/$PKG" "$LIBDIR/scripts" "$LIBDIR/data"
-    cp -r "$SRC/src/$PKG" "$LIBDIR/$PKG"
-    cp -r "$SRC/scripts" "$LIBDIR/scripts"
+    # The program folder is built next to the one in use, looked at, and
+    # switched by renaming. The old one goes when the new one is in place.
+    local new="${LIBDIR:?}.new" old="${LIBDIR:?}.old"
+    [[ -d $LIBDIR || ! -d $old ]] || mv -T "$old" "$LIBDIR"    # stopped between the renames, last time
+    rm -rf "$new" "$old"
+    mkdir -p "$new" "$KIWI_PREFIX/bin"
+    cp -r "$SRC/src/$PKG" "$new/$PKG"
+    cp -r "$SRC/scripts" "$new/scripts"
     # the stock icon, kept for "back to the stock icon" in Preferences
-    install -Dm644 "$SRC/data/$DESKTOP_ID.svg" "$LIBDIR/data/$DESKTOP_ID.svg"
-    find "$LIBDIR" -name __pycache__ -type d -prune -exec rm -rf {} +
+    install -Dm644 "$SRC/data/$DESKTOP_ID.svg" "$new/data/$DESKTOP_ID.svg"
+    find "$new" -name __pycache__ -type d -prune -exec rm -rf {} +
+    python3 - "$new" <<'PY'
+import ast, pathlib, sys
+for f in pathlib.Path(sys.argv[1]).rglob("*.py"):
+    ast.parse(f.read_text(encoding="utf-8"), str(f))
+PY
+    [[ ! -d $LIBDIR ]] || mv -T "$LIBDIR" "$old"
+    mv -T "$new" "$LIBDIR"
+    rm -rf "$old"
 
     launcher "$APP" "$PKG"
 
@@ -76,9 +95,10 @@ do_install() {
         # grid may not have ~/.local/bin on its PATH.
         mkdir -p "$KIWI_PREFIX/share/applications"
         sed "s|^Exec=.*|Exec=$KIWI_PREFIX/bin/$APP-gui|" "$SRC/data/$DESKTOP_ID.desktop" \
-            > "$KIWI_PREFIX/share/applications/$DESKTOP_ID.desktop"
+            > "$KIWI_PREFIX/share/applications/$DESKTOP_ID.desktop.new"
+        mv -fT "$KIWI_PREFIX/share/applications/$DESKTOP_ID.desktop.new" "$KIWI_PREFIX/share/applications/$DESKTOP_ID.desktop"
         if ! custom_icon; then
-            install -Dm644 "$SRC/data/$DESKTOP_ID.svg" "$ICON"
+            put 644 "$SRC/data/$DESKTOP_ID.svg" "$ICON"
         fi
         refresh_desktop_caches
     fi
